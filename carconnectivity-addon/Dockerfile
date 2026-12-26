@@ -38,7 +38,7 @@ RUN echo "ADDON_VERSION=v${BUILD_VERSION}" >> versions.txt && \
     /opt/venv/bin/pip install --no-cache --no-deps \
         carconnectivity-connector-audi==${AUDI_VERSION#v} && \
     /opt/venv/bin/pip install --no-cache --no-deps \
-        "carconnectivity-connector-volkswagen_na @ git+https://github.com/danielsza/CarConnectivity-connector-volkswagen-na.git@a4272fd3b473c90803b0534d2c91c5a29965f353" \
+        "carconnectivity-connector-volkswagen_na @ git+https://github.com/danielsza/CarConnectivity-connector-volkswagen-na.git@bd972aa5369345ce562ab1514a9c09ca985de783" \
         paho-mqtt PyJWT && \
     apk del build-base libffi-dev git && \
     echo "CARCONNECTIVITY_VERSION=${CC_VERSION}" >> versions.txt && \
