@@ -1,3 +1,128 @@
+*Versions with a suffix (`-mqtt-relay`, `-spin-fix`) are this fork's ([danielsza/carconnectivity-addon](https://github.com/danielsza/carconnectivity-addon)). Versions without one are the original's ([Pulpyyyy/carconnectivity-addon](https://github.com/Pulpyyyy/carconnectivity-addon)).*
+
+## 0.8.42-mqtt-relay
+
+*2026-12-26*
+
+### 🛠️ Fixes & Updates
+
+- **CarConnectivity-connector-volkswagen-na** (danielsza fork) → [99c7309](https://github.com/danielsza/CarConnectivity-connector-volkswagen-na/commit/99c7309e97975a469a9e005be97711dcce25585f): climate target temperature in Celsius for Canadian accounts, now tested
+
+ --- 
+
+## 0.8.41-mqtt-relay
+
+*2026-12-26*
+
+### 🛠️ Fixes & Updates
+
+- **CarConnectivity-connector-volkswagen-na** (danielsza fork) → bd972aa: Celsius change back in for a live write test
+
+ --- 
+
+## 0.8.40-mqtt-relay
+
+*2026-12-26*
+
+### 🛠️ Fixes & Updates
+
+- **CarConnectivity-connector-volkswagen-na** (danielsza fork) → 3817ae5: Celsius change reverted, climate temperature back to Fahrenheit
+
+ --- 
+
+## 0.8.39-mqtt-relay
+
+*2026-12-26*
+
+### 🛠️ Fixes & Updates
+
+- **CarConnectivity-connector-volkswagen-na** (danielsza fork) → bd972aa: climate target temperature in Celsius for Canadian accounts
+
+ --- 
+
+## 0.8.38-mqtt-relay
+
+*2026-12-26*
+
+### 🛠️ Fixes & Updates
+
+- **CarConnectivity-connector-volkswagen-na** (danielsza fork) → a4272fd: the battery range of an EV survives interrupted updates
+
+ --- 
+
+## 0.8.37-mqtt-relay
+
+*2026-12-26*
+
+### 🛠️ Fixes & Updates
+
+- **CarConnectivity-connector-volkswagen-na** (danielsza fork) → 1b67e5d: the range of an EV comes from the battery status
+
+ --- 
+
+## 0.8.36-mqtt-relay
+
+*2026-10-07*
+
+### 🛠️ Fixes & Updates
+
+- **hassio-addons/base** → 21.0.8, as in the original's 0.8.36
+- **CarConnectivity-connector-volkswagen-na** (danielsza fork) → 1f63def: formatting only
+
+ --- 
+
+## 0.6.30-mqtt-relay
+
+*2026-10-07*
+
+### 🛠️ Fixes & Updates
+
+- **CarConnectivity-connector-volkswagen-na** (danielsza fork) → bc8e96e: failed commands are written to the log
+
+ --- 
+
+## 0.6.29-mqtt-relay
+
+*2026-10-07*
+
+### 🛠️ Fixes & Updates
+
+- **CarConnectivity-connector-volkswagen-na** (danielsza fork) → dd6e97f: commands report VW's HTTP errors instead of failing silently
+
+ --- 
+
+## 0.6.28-mqtt-relay
+
+*2026-10-07*
+
+### 🛠️ Fixes & Updates
+
+- **CarConnectivity-connector-volkswagen-na** (danielsza fork) → 919ba77: the background thread survives authentication and HTTP errors at start
+
+ --- 
+
+## 0.6.27-mqtt-relay
+
+*2026-08-19*
+
+### 🛠️ Fixes & Updates
+
+- New `token_relay` options: the Volkswagen North America connector can take its tokens from the [VW Token Relay](https://github.com/danielsza/ha-vw-token-relay) over MQTT instead of logging in at VW
+- `paho-mqtt` and `PyJWT` are installed for that mode
+
+ --- 
+
+## 0.6.26-spin-fix
+
+*2026-05-22*
+
+### 🛠️ Fixes & Updates
+
+- First version of this fork: the Volkswagen North America connector is installed from [danielsza/CarConnectivity-connector-volkswagen-na](https://github.com/danielsza/CarConnectivity-connector-volkswagen-na) (S-PIN fix) instead of from PyPI
+- The add-on is renamed to `CarConnectivity Add-on (SPIN Fix)`, slug `carconnectivity-addon-spin-fix`, so that it can be installed next to the original
+- Home Assistant builds the add-on locally; the original's prebuilt image is no longer used
+
+ --- 
 ## 0.6.26
 
 

@@ -13,6 +13,15 @@
 | ------- | ------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | Version | [![GitHub release (latest by date)](https://img.shields.io/docker/v/pulpyyyy/carconnectivity-addon-amd64?&sort=date&label=&style=for-the-badge)](https://github.com/pulpyyyy/carconnectivity-addon/releases) | [![Docker Image Version (latest semver)](https://img.shields.io/docker/v/pulpyyyy/carconnectivity-addon-edge-amd64?&sort=date&label=&style=for-the-badge)](https://github.com/Pulpyyyy/carconnectivity-addon/blob/main/carconnectivity-addon-edge/CHANGELOG.md) |
 
+> **This is [danielsza](https://github.com/danielsza)'s fork** of [Pulpyyyy/carconnectivity-addon](https://github.com/Pulpyyyy/carconnectivity-addon). In Home Assistant it shows up as **CarConnectivity Add-on (SPIN Fix)**. It differs from the original in two points:
+>
+> - The Volkswagen North America connector is installed from [danielsza/CarConnectivity-connector-volkswagen-na](https://github.com/danielsza/CarConnectivity-connector-volkswagen-na) at a fixed commit (see the [changelog](https://github.com/danielsza/carconnectivity-addon/blob/main/carconnectivity-addon/CHANGELOG.md) for which one).
+> - There is a [Token relay](#9-token-relay-volkswagen-north-america) section for that connector.
+>
+> Everything else is the original at its version 0.6.26, on the base image of its version 0.8.36: the other connectors, the plugins and CarConnectivity itself (0.11.9). Later versions of the original are not merged in.
+>
+> To install the fork, add `https://github.com/danielsza/carconnectivity-addon` as an add-on repository. Home Assistant then builds the add-on itself, which takes a few minutes; there is no prebuilt image. The badges, the "Add repository" button and the translated guides on this page belong to the original project; the translated guides do not describe the fork's additions. The repository also still contains the original's `Edge` variant (0.7.1), which has none of them.
+
 # Translated guides
 
 [![French](https://raw.githubusercontent.com/Pulpyyyy/carconnectivity-addon/refs/heads/main/.github/img/FR.svg)](https://github.com/Pulpyyyy/carconnectivity-addon/blob/main/README.fr.md)
@@ -67,7 +76,7 @@ For `Seat`, `Cupra`, `Skoda`, `Volkswagen`, `Volkswagen_na` and `Tronity`:
 - `Username`: The email address used to log into the manufacturer’s service.
 - `Password`: The password for your manufacturer account.
 - `PIN Code`: A 4-digit code required for remote access to certain vehicle features.
-- `Refresh Interval`: Defines how often (in seconds) the vehicle's data is updated.
+- `Refresh Interval`: Defines how often (in seconds) the vehicle's data is updated. For `Volkswagen_na` use at least 180: the form accepts 60, but the connector refuses to start below 180.
 - `Warning:` Setting a refresh rate too frequently may exceed the API request limits imposed by the manufacturer, resulting in temporary access restrictions.
 
 ⚠️ You can use 2 accounts for 2 different brands or 2 cars of a same brand that are not linked to the same account.
@@ -145,9 +154,26 @@ To use it safely, you must:
 
 Be familiar with JSON syntax and structure.
 
-The Expert Mode allows the use of a custom configuration file. When this mode is enabled, the user can provide a file named `/addon_configs/1b1291d4_carconnectivity-addon/carconnectivity.expert.json` containing the desired settings. This completely replaces the configuration from the graphical interface, which will be available in `/addon_configs/1b1291d4_carconnectivity-addon/carconnectivity.UI.json`. The directory `/addon_configs/1b1291d4_carconnectivity-addon/` may not appear in the `Home Assistant` file system. If this is the case, the supervisor should be restarted.
+The Expert Mode allows the use of a custom configuration file. When this mode is enabled, the user can provide a file named `/addon_configs/f01251f4_carconnectivity-addon-spin-fix/carconnectivity.expert.json` containing the desired settings (that is this fork's folder; the original add-on uses `/addon_configs/1b1291d4_carconnectivity-addon/`). This completely replaces the configuration from the graphical interface, which will be available in `/addon_configs/1b1291d4_carconnectivity-addon/carconnectivity.UI.json`. The directory `/addon_configs/1b1291d4_carconnectivity-addon/` may not appear in the `Home Assistant` file system. If this is the case, the supervisor should be restarted.
 
 Refer to the official Carconnectivity documentation for the list of supported functions and expected parameters.
+
+### 9. Token relay (Volkswagen North America)
+
+This section exists only in this fork. With `Token relay` enabled, every `Volkswagen_na` entry (1st or 2nd car) takes its tokens from MQTT instead of logging in at VW. The tokens come from the [VW Token Relay](https://github.com/danielsza/ha-vw-token-relay) add-on, which captures them from the official myVW app on a phone and publishes them on `vw/token_relay`.
+
+- `enabled`: switches the relay mode on (off by default).
+- `mqtt_host`, `mqtt_port`: the broker the VW Token Relay publishes on (`core-mosquitto`, `1883` by default).
+- `mqtt_user`, `mqtt_pass`: login for that broker.
+- `mqtt_topic`: the topic with the tokens (`vw/token_relay` by default).
+
+Good to know:
+
+- `Username` and `Password` of the car's entry still have to be filled in: an entry without a username is left out, and the connector asks for both. With the relay enabled they are not used to log in.
+- The country (`us` or `ca`) still follows your Home Assistant country setting.
+- These broker settings are separate from `MQTT Configuration` above, which is where CarConnectivity publishes the cars' data. Both can point to the same broker.
+- When its token has expired, the connector asks the relay for a new one by publishing to `vw/cmd/wake_app` and waits up to 90 seconds. At start it waits up to 120 seconds for the first token.
+- In Expert Mode this section is ignored like all the others. Put `"token_source": "mqtt"` and the `mqtt_*` options into the connector's `config` yourself; they are described in the [connector's README](https://github.com/danielsza/CarConnectivity-connector-volkswagen-na#mqtt-token-relay-mode-this-fork).
 
 ## Best Practices
 - **Only fill in the settings for the vehicle brands you own.**

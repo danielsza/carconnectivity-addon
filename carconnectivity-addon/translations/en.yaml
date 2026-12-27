@@ -111,6 +111,26 @@ configuration:
         name: "API level"
         description: "Logging level specific to APIs."
 
+  # --- TOKEN RELAY GROUP ---
+  token_relay:
+    name: "🔁 Token relay (Volkswagen North America)"
+    description: "Take the tokens for Volkswagen North America from the VW Token Relay add-on over MQTT instead of logging in at VW."
+    fields:
+      enabled:
+        name: "Enable the token relay"
+      mqtt_host:
+        name: "Relay MQTT broker address"
+        description: "Broker the VW Token Relay publishes on."
+      mqtt_port:
+        name: "Relay MQTT broker port"
+      mqtt_user:
+        name: "Relay MQTT username"
+      mqtt_pass:
+        name: "Relay MQTT password"
+      mqtt_topic:
+        name: "Relay token topic"
+        description: "Topic the tokens are published on (vw/token_relay by default)."
+
   # --- EXPERT OPTION ---
   expert:
     name: "🔑 Enable Expert Mode"
